@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Symposium Registration Form</title>
+
+<style>
+    /* ---------- Basic page styling ---------- */
+    body {
+        background-color: #eef2f7;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 30px;
+    }
+
+    /* ---------- This centers the form box on the page ---------- */
+    .form-container {
+        background-color: #ffffff;
+        width: 500px;
+        margin: 0 auto;           /* centers horizontally */
+        padding: 25px;
+        border: 2px solid #2c3e50;
+        border-radius: 10px;
+        box-shadow: 3px 3px 10px rgba(0,0,0,0.2);
+    }
+
+    /* ---------- Heading style ---------- */
+    h1 {
+        text-align: center;
+        color: #2c3e50;
+        font-size: 22px;
+        margin-bottom: 5px;
+    }
+
+    p.subtitle {
+        text-align: center;
+        color: #555;
+        margin-top: 0;
+        margin-bottom: 20px;
+        font-size: 14px;
+    }
+
+    /* ---------- Table is used to align labels and input fields ---------- */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    td {
+        padding: 8px 5px;
+        font-size: 14px;
+    }
+
+    /* ---------- Label column ---------- */
+    td.label {
+        width: 35%;
+        font-weight: bold;
+        color: #2c3e50;
+    }
+
+    /* ---------- Input, select, textarea styling ---------- */
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+        width: 95%;
+        padding: 6px;
+        border: 1px solid #aaa;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+
+    textarea {
+        resize: vertical;
+    }
+
+    /* ---------- Radio button spacing ---------- */
+    input[type="radio"] {
+        margin-right: 5px;
+    }
+
+    /* ---------- Button section ---------- */
+    .button-row {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    button {
+        padding: 8px 20px;
+        margin: 0 8px;
+        font-size: 14px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    /* Submit button color */
+    .submit-btn {
+        background-color: #27ae60;
+        color: white;
+    }
+
+    /* Reset button color */
+    .reset-btn {
+        background-color: #c0392b;
+        color: white;
+    }
+
+    .student-table{
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+}
+
+.student-table th,
+.student-table td{
+    border: 1px solid #000;
+    padding: 8px;
+    text-align: center;
+}
+
+.student-table th{
+    background-color: #2c3e50;
+    color: white;
+}
+
+.student-table tr:nth-child(even){
+    background-color: #f2f2f2;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===================== Main Form Container ===================== -->
+<div class="form-container">
+
+    <!-- ---------- Title Section ---------- -->
+    <h1>National Level Technical Symposium</h1>
+    <p class="subtitle">Student Registration Form</p>
+
+    <!-- ---------- Form Starts Here ---------- -->
+    <!-- action="#" means the form does not submit to any server (no PHP/database used) -->
+    <form action="#" method="get">
+
+        <!-- Using a table to neatly align labels and input fields -->
+        <table>
+
+            <!-- Student Name -->
+            <tr>
+                <td class="label"><label for="name">Student Name:</label></td>
+                <td><input type="text" id="name" name="student_name" placeholder="Enter your full name" required></td>
+            </tr>
+
+            <!-- Register Number -->
+            <tr>
+                <td class="label"><label for="regno">Register Number:</label></td>
+                <td><input type="text" id="regno" name="register_number" placeholder="Enter register number" required></td>
+            </tr>
+
+            <!-- College Name -->
+            <tr>
+                <td class="label"><label for="college">College Name:</label></td>
+                <td><input type="text" id="college" name="college_name" placeholder="Enter college name" required></td>
+            </tr>
+
+            <!-- Department -->
+            <tr>
+                <td class="label"><label for="dept">Department:</label></td>
+                <td>
+                    <select id="dept" name="department" required>
+                        <option value="">-- Select Department --</option>
+                        <option value="EEE">EEE</option>
+                        <option value="ECE">ECE</option>
+                        <option value="CSE">CSE</option>
+                        <option value="MECH">MECH</option>
+                        <option value="CIVIL">CIVIL</option>
+                        <option value="IT">IT</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </td>
+            </tr>
+
+            <!-- Year of Study -->
+            <tr>
+                <td class="label"><label for="year">Year of Study:</label></td>
+                <td>
+                    <select id="year" name="year_of_study" required>
+                        <option value="">-- Select Year --</option>
+                        <option value="1st Year">1st Year</option>
+                        <option value="2nd Year">2nd Year</option>
+                        <option value="3rd Year">3rd Year</option>
+                        <option value="4th Year">4th Year</option>
+                    </select>
+                </td>
+            </tr>
+
+            <!-- Email ID -->
+            <tr>
+                <td class="label"><label for="email">Email ID:</label></td>
+                <td><input type="email" id="email" name="email_id" placeholder="example@gmail.com" required></td>
+            </tr>
+
+            <!-- Mobile Number -->
+            <tr>
+                <td class="label"><label for="mobile">Mobile Number:</label></td>
+                <td><input type="tel" id="mobile" name="mobile_number" placeholder="10-digit mobile number" pattern="[0-9]{10}" required></td>
+            </tr>
+
+            <!-- Gender - Radio Buttons -->
+            <tr>
+                <td class="label">Gender:</td>
+                <td>
+                    <input type="radio" id="male" name="gender" value="Male" required>
+                    <label for="male">Male</label>
+
+                    <input type="radio" id="female" name="gender" value="Female">
+                    <label for="female">Female</label>
+
+                    <input type="radio" id="other" name="gender" value="Other">
+                    <label for="other">Other</label>
+                </td>
+            </tr>
+
+            <!-- Event Selection - Dropdown -->
+            <tr>
+                <td class="label"><label for="event">Event Selection:</label></td>
+                <td>
+                    <select id="event" name="event_selected" required>
+                        <option value="">-- Select Event --</option>
+                        <option value="Paper Presentation">Paper Presentation</option>
+                        <option value="Project Expo">Project Expo</option>
+                        <option value="Circuit Debugging">Circuit Debugging</option>
+                        <option value="Quiz">Quiz</option>
+                        <option value="Robotics">Robotics</option>
+                        <option value="Coding Contest">Coding Contest</option>
+                    </select>
+                </td>
+            </tr>
+
+            <!-- Address - Textarea -->
+            <tr>
+                <td class="label"><label for="address">Address:</label></td>
+                <td><textarea id="address" name="address" rows="3" placeholder="Enter your address"></textarea></td>
+            </tr>
+
+        </table>
+
+        <!-- ---------- Submit and Reset Buttons ---------- -->
+        <div class="button-row">
+            <button type="submit" class="submit-btn">Submit</button>
+            <button type="reset" class="reset-btn">Reset</button>
+        </div>
+
+    </form>
+    <!-- ---------- Form Ends Here ---------- -->
+    <h2>Registered Students</h2>
+
+<table class="student-table">
+    <tr>
+        <th>S.No</th>
+        <th>Name</th>
+        <th>Reg No</th>
+        <th>Department</th>
+        <th>Year</th>
+        <th>Event</th>
+    </tr>
+
+    <tr>
+        <td>1</td>
+        <td>Srihari</td>
+        <td>23CS001</td>
+        <td>CSE</td>
+        <td>2nd Year</td>
+        <td>Coding Contest</td>
+    </tr>
+
+    <tr>
+        <td>2</td>
+        <td>Arun</td>
+        <td>23EE015</td>
+        <td>EEE</td>
+        <td>3rd Year</td>
+        <td>Circuit Debugging</td>
+    </tr>
+
+    <tr>
+        <td>3</td>
+        <td>Priya</td>
+        <td>23EC021</td>
+        <td>ECE</td>
+        <td>2nd Year</td>
+        <td>Paper Presentation</td>
+    </tr>
+</table>
+</div>
+
+</body>
+</html>
